@@ -63,7 +63,7 @@
       flex-direction: column;
       justify-content: center;
       max-width: 780px;
-      padding: 120px 0 80px;
+      padding: 96px 0 80px;
     }
     h1 {
       font-size: clamp(44px, 6vw, 76px);
@@ -97,7 +97,7 @@
 
     footer {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: 1fr auto;
       align-items: center;
       padding: 40px 0 48px;
       font-size: 17px;
@@ -109,6 +109,15 @@
     .clock { justify-self: end; font-variant-numeric: tabular-nums; }
     .legal { grid-column: 1 / -1; margin-top: 28px; font-size: 14px; color: #8a8a8a; }
 
+    .top { padding: 36px 0 0; }
+    .lead {
+      font-size: clamp(24px, 2.6vw, 32px);
+      line-height: 1.25;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
     .section {
       border-top: 1px solid var(--line);
       padding: 64px 0;
@@ -155,8 +164,13 @@
 <body>
   <div class="frame">
     <div class="inner">
+      <header class="top">
+        <a class="brand" href="/" aria-label="Rampa"><img src="brand/logo.svg" alt="Rampa" height="30"></a>
+      </header>
+
       <main>
         <h1>Rampa Yazılım Ve Teknoloji Anonim Şirketi</h1>
+        <h2 class="lead">We build simple apps for everyday life.</h2>
         <p>Rampa is an independent studio designing and building mobile apps that make daily routines a little easier.</p>
         <p>Small team, high standards, and a long-term focus on products people genuinely love coming back to.</p>
         <a class="cta" href="mailto:contact@rampatech.com">Contact us</a>
@@ -191,7 +205,6 @@
       </section>
 
       <footer>
-        <a class="brand" href="/" aria-label="Rampa"><img src="brand/logo.svg" alt="Rampa" height="30"></a>
         <span class="links"><a class="link" href="mailto:contact@rampatech.com">contact@rampatech.com</a><a class="link" href="/privacy.html">Privacy</a></span>
         <span class="clock" id="clock">Istanbul</span>
         <small class="legal">© 2026 Rampa Yazılım Ve Teknoloji A.Ş.</small>

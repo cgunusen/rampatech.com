@@ -97,7 +97,7 @@
 
     footer {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: 1fr auto;
       align-items: center;
       padding: 40px 0 48px;
       font-size: 17px;
@@ -150,7 +150,8 @@
       .company dd { margin-bottom: 12px; }
       .section { padding: 48px 0; }
     }
-      .doc { max-width: 760px; padding: 96px 0 64px; }
+      .top { padding: 36px 0 0; }
+    .doc { max-width: 760px; padding: 96px 0 64px; }
     .doc h1 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 16px; }
     .doc .date { font-size: 15px; color: #8a8a8a; margin-bottom: 48px; }
     .doc h2 { font-size: 22px; font-weight: 600; margin: 40px 0 12px; letter-spacing: -0.01em; }
@@ -163,6 +164,10 @@
 <body>
   <div class="frame">
     <div class="inner">
+      <header class="top">
+        <a class="brand" href="/" aria-label="Rampa"><img src="/brand/logo.svg" alt="Rampa" height="30"></a>
+      </header>
+
       <article class="doc">
         <h1>Privacy Policy</h1>
         <p class="date">Effective date: 27 December 2026</p>
@@ -215,7 +220,6 @@
       </article>
 
       <footer>
-        <a class="brand" href="/" aria-label="Rampa"><img src="brand/logo.svg" alt="Rampa" height="30"></a>
         <span class="links"><a class="link" href="mailto:contact@rampatech.com">contact@rampatech.com</a><a class="link" href="/privacy.html">Privacy</a></span>
         <span class="clock" id="clock">Istanbul</span>
         <small class="legal">© 2026 Rampa Yazılım Ve Teknoloji A.Ş.</small>
