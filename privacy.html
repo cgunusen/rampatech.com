@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · Rampa</title>
+  <meta name="description" content="Privacy Policy for apps published by Rampa Yazılım Ve Teknoloji A.Ş.">
+  <link rel="icon" type="image/svg+xml" href="brand/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/icon-32.png">
+  <link rel="apple-touch-icon" href="brand/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111111;
+      --muted: #5f5f5f;
+      --line: #e6e6e6;
+      --accent: #12A35F;
+      --pill: #ececec;
+      --gutter: 40px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Thin frame lines, as on the reference */
+    .frame {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 36px 0;
+    }
+    .frame::before, .frame::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    .frame::before { top: 36px; }
+    .frame::after { bottom: 36px; }
+    .inner {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin: 0 var(--gutter);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      padding: 0 40px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 780px;
+      padding: 120px 0 80px;
+    }
+    h1 {
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: 1.04;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      margin-bottom: 44px;
+    }
+    p {
+      font-size: 20px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 26px;
+    }
+    .cta {
+      align-self: flex-start;
+      display: inline-block;
+      margin-top: 14px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--pill);
+      border: 1px solid #dcdcdc;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .cta:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    footer {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 40px 0 48px;
+      font-size: 17px;
+    }
+    .brand { display: inline-flex; align-items: center; }
+    .brand img { height: 30px; width: auto; display: block; }
+    footer a.link { color: var(--ink); text-decoration: none; }
+    footer a.link:hover { text-decoration: underline; }
+    .clock { justify-self: end; font-variant-numeric: tabular-nums; }
+    .legal { grid-column: 1 / -1; margin-top: 28px; font-size: 14px; color: #8a8a8a; }
+
+    .section {
+      border-top: 1px solid var(--line);
+      padding: 64px 0;
+    }
+    .section h2 {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #8a8a8a;
+      margin-bottom: 32px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .grid h3 { font-size: 20px; font-weight: 600; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .grid p, .company p { font-size: 17px; line-height: 1.6; margin-bottom: 0; }
+    .company dl {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      row-gap: 14px;
+      font-size: 17px;
+    }
+    .company dt { color: #8a8a8a; }
+    .company dd a { color: var(--ink); }
+    footer .links { display: flex; gap: 24px; }
+
+    @media (max-width: 720px) {
+      :root { --gutter: 16px; }
+      .inner { padding: 0 22px; }
+      main { padding: 80px 0 48px; }
+      p { font-size: 17px; }
+      footer { grid-template-columns: 1fr; gap: 18px; justify-items: start; }
+      .clock { justify-self: start; }
+      .grid { grid-template-columns: 1fr; gap: 28px; }
+      .company dl { grid-template-columns: 1fr; row-gap: 4px; }
+      .company dd { margin-bottom: 12px; }
+      .section { padding: 48px 0; }
+    }
+      .doc { max-width: 760px; padding: 96px 0 64px; }
+    .doc h1 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 16px; }
+    .doc .date { font-size: 15px; color: #8a8a8a; margin-bottom: 48px; }
+    .doc h2 { font-size: 22px; font-weight: 600; margin: 40px 0 12px; letter-spacing: -0.01em; }
+    .doc p, .doc li { font-size: 17px; line-height: 1.7; color: var(--muted); }
+    .doc p { margin-bottom: 14px; }
+    .doc ul { padding-left: 22px; margin-bottom: 14px; }
+    .doc a { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="inner">
+      <article class="doc">
+        <h1>Privacy Policy</h1>
+        <p class="date">Effective date: 27 December 2026</p>
+
+        <p>This Privacy Policy explains how Rampa Yazılım Ve Teknoloji Anonim Şirketi (“Rampa”, “we”, “us”) collects, uses and protects personal data when you use our website and the mobile apps we publish (the “Services”).</p>
+
+        <h2>1. Who is responsible for your data</h2>
+        <p>Rampa Yazılım Ve Teknoloji Anonim Şirketi, Istanbul, Türkiye, is the data controller for the Services. You can reach us at <a href="mailto:contact@rampatech.com">contact@rampatech.com</a>.</p>
+
+        <h2>2. Data we collect</h2>
+        <ul>
+          <li><strong>Information you provide</strong>, such as your email address if you contact us, and content you choose to add inside an app (for example notes or photos).</li>
+          <li><strong>Purchase information</strong>. Payments are processed by Apple through the App Store. We do not receive your card details; we only receive confirmation of your subscription or purchase status.</li>
+          <li><strong>Usage and device data</strong>, such as app interactions, device model, operating system version, language, and crash reports, used to keep the apps working and improve them.</li>
+        </ul>
+
+        <h2>3. How we use data</h2>
+        <ul>
+          <li>To provide, maintain and improve the Services.</li>
+          <li>To manage subscriptions and restore purchases.</li>
+          <li>To fix bugs, prevent abuse and keep the Services secure.</li>
+          <li>To answer your questions and support requests.</li>
+          <li>To understand, in aggregate, how our apps and marketing perform.</li>
+        </ul>
+        <p>We do not sell your personal data.</p>
+
+        <h2>4. Service providers</h2>
+        <p>We work with trusted providers who process data on our behalf, such as app store and payment platforms, cloud hosting, analytics, crash reporting and subscription management services. They may only use the data to provide their services to us.</p>
+
+        <h2>5. International transfers</h2>
+        <p>Some providers may store data outside Türkiye. Where this happens, we take the steps required by applicable law, including Law No. 6698 on the Protection of Personal Data (KVKK) and, where relevant, the EU General Data Protection Regulation (GDPR).</p>
+
+        <h2>6. Data retention</h2>
+        <p>We keep personal data only as long as needed for the purposes above or as required by law, and then delete or anonymise it.</p>
+
+        <h2>7. Your rights</h2>
+        <p>Depending on where you live, you may have the right to access, correct, delete or export your personal data, to object to or restrict certain processing, and to withdraw consent. To make a request, email <a href="mailto:contact@rampatech.com">contact@rampatech.com</a>. You can also delete app data by deleting the app, and manage subscriptions in your Apple ID settings.</p>
+
+        <h2>8. Children</h2>
+        <p>Our Services are not directed to children under 13, and we do not knowingly collect personal data from them. If you believe a child has provided us data, contact us and we will delete it.</p>
+
+        <h2>9. Security</h2>
+        <p>We use reasonable technical and organisational measures to protect personal data. No method of transmission or storage is completely secure.</p>
+
+        <h2>10. Changes</h2>
+        <p>We may update this policy from time to time. The latest version will always be available on this page with its effective date.</p>
+
+        <h2>11. Contact</h2>
+        <p>Questions about this policy: <a href="mailto:contact@rampatech.com">contact@rampatech.com</a></p>
+      </article>
+
+      <footer>
+        <a class="brand" href="/" aria-label="Rampa"><img src="brand/logo.svg" alt="Rampa" height="30"></a>
+        <span class="links"><a class="link" href="mailto:contact@rampatech.com">contact@rampatech.com</a><a class="link" href="/privacy.html">Privacy</a></span>
+        <span class="clock" id="clock">Istanbul</span>
+        <small class="legal">© 2026 Rampa Yazılım Ve Teknoloji A.Ş.</small>
+      </footer>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('clock');
+      function tick() {
+        var t = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(new Date());
+        el.textContent = t + ' Istanbul';
+      }
+      tick();
+      setInterval(tick, 15000);
+    })();
+  </script>
+</body>
+</html>
