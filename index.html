@@ -98,7 +98,7 @@
     footer {
       display: grid;
       align-items: end;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr;
       align-items: center;
       padding: 40px 0 48px;
       font-size: 17px;
@@ -107,15 +107,15 @@
     .brand img { height: 42px; width: auto; display: block; }
     footer a.link { color: var(--ink); text-decoration: none; }
     footer a.link:hover { text-decoration: underline; }
-    .clock { justify-self: end; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; gap: 12px; }
+    .clock { font-variant-numeric: tabular-nums; display: flex; gap: 28px; }
     .city { display: flex; align-items: center; gap: 12px; }
     .city .meta { display: flex; flex-direction: column; line-height: 1.2; }
-    .city .name { font-size: 13px; color: #8a8a8a; }
-    .city .time { font-size: 17px; font-weight: 500; }
-    .dial { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
+    .city .name { font-size: 14px; color: #8a8a8a; }
+    .city .time { font-size: 19px; font-weight: 500; }
+    .dial { width: 54px; height: 54px; flex: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
     .legal { grid-column: 1 / -1; margin-top: 28px; font-size: 14px; color: #8a8a8a; }
 
-    .top { padding: 36px 0 0; }
+    .top { padding: 28px 0 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
     .lead {
       font-size: clamp(24px, 2.6vw, 32px);
       line-height: 1.25;
@@ -124,6 +124,12 @@
       color: var(--ink);
       margin-bottom: 20px;
     }
+    .app { display: flex; align-items: center; gap: 28px; }
+    .app img { width: 96px; height: 96px; border-radius: 22px; flex: none; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+    .app h3 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .app p { font-size: 17px; line-height: 1.6; margin-bottom: 12px; max-width: 560px; }
+    .soon { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #111; color: #fff; font-size: 14px; font-weight: 500; }
+    .soon svg { width: 14px; height: 14px; fill: #fff; }
     .section {
       border-top: 1px solid var(--line);
       padding: 64px 0;
@@ -159,8 +165,14 @@
       main { padding: 80px 0 48px; }
       p { font-size: 17px; }
       footer { grid-template-columns: 1fr; gap: 18px; justify-items: start; }
-      .clock { justify-self: start; }
+      .clock { gap: 16px; }
+      .dial { width: 40px; height: 40px; }
+      .city { gap: 8px; }
+      .city .time { font-size: 16px; }
+      .top { flex-wrap: wrap; }
       .grid { grid-template-columns: 1fr; gap: 28px; }
+      .app { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .app img { width: 80px; height: 80px; border-radius: 18px; }
       .company dl { grid-template-columns: 1fr; row-gap: 4px; }
       .company dd { margin-bottom: 12px; }
       .section { padding: 48px 0; }
@@ -172,6 +184,18 @@
     <div class="inner">
       <header class="top">
         <a class="brand" href="/" aria-label="Rampa"><img src="brand/logo.svg" alt="Rampa" height="42"></a>
+        <div class="clock" id="clocks">
+          <div class="city" data-tz="Europe/Istanbul" data-name="Istanbul"></div>
+          <div class="city" data-tz="Europe/London" data-name="London"></div>
+        </div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5a5a"/><stop offset=".5" stop-color="#151515"/><stop offset="1" stop-color="#3a3a3a"/></linearGradient>
+            <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#4a4a4a"/></linearGradient>
+            <radialGradient id="face" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#2e2e2e"/><stop offset=".7" stop-color="#141414"/><stop offset="1" stop-color="#050505"/></radialGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+        </svg>
       </header>
 
       <main>
@@ -181,6 +205,18 @@
         <p>Small team, high standards, and a long-term focus on products people genuinely love coming back to.</p>
         <a class="cta" href="mailto:contact@rampatech.com">Contact us</a>
       </main>
+
+      <section class="section" id="apps">
+        <h2>Our apps</h2>
+        <div class="app">
+          <img src="brand/goodpaw-icon.png" alt="GoodPaw app icon" width="96" height="96">
+          <div>
+            <h3>GoodPaw</h3>
+            <p>Your dog’s happiness, tracked. Log meals, walks and play in seconds, and see at a glance how your dog’s day is going.</p>
+            <span class="soon"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Coming soon on iOS</span>
+          </div>
+        </div>
+      </section>
 
       <section class="section" id="what-we-do">
         <h2>What we do</h2>
@@ -212,18 +248,6 @@
 
       <footer>
         <span class="links"><a class="link" href="mailto:contact@rampatech.com">contact@rampatech.com</a><a class="link" href="/privacy.html">Privacy</a></span>
-        <div class="clock" id="clocks">
-          <div class="city" data-tz="Europe/Istanbul" data-name="Istanbul"></div>
-          <div class="city" data-tz="Europe/London" data-name="London"></div>
-        </div>
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-          <defs>
-            <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".5" stop-color="#9a9a9a"/><stop offset="1" stop-color="#d8d8d8"/></linearGradient>
-            <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6d6d"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient>
-            <radialGradient id="face" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#f1efe9"/><stop offset="1" stop-color="#d9d5cc"/></radialGradient>
-            <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          </defs>
-        </svg>
         <small class="legal">© 2026 Rampa Yazılım Ve Teknoloji A.Ş.</small>
       </footer>
     </div>
@@ -245,11 +269,11 @@
         el('circle', { cx: 50, cy: 50, r: 39, fill: 'url(#face)' }, svg);
         for (var i = 0; i < 12; i++) {
           var a = i * 30, major = i % 3 === 0;
-          el('line', { x1: 50, y1: major ? 15 : 16, x2: 50, y2: major ? 24 : 21, stroke: '#2b2b2b',
+          el('line', { x1: 50, y1: major ? 15 : 16, x2: 50, y2: major ? 24 : 21, stroke: '#e8e8e8',
             'stroke-width': major ? 4 : 2, 'stroke-linecap': 'round', transform: 'rotate(' + a + ' 50 50)' }, svg);
         }
-        c._h = el('line', { x1: 50, y1: 54, x2: 50, y2: 30, stroke: '#1a1a1a', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
-        c._m = el('line', { x1: 50, y1: 56, x2: 50, y2: 20, stroke: '#1a1a1a', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, svg);
+        c._h = el('line', { x1: 50, y1: 54, x2: 50, y2: 30, stroke: '#ffffff', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+        c._m = el('line', { x1: 50, y1: 56, x2: 50, y2: 20, stroke: '#ffffff', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, svg);
         c._s = el('line', { x1: 50, y1: 60, x2: 50, y2: 18, stroke: '#12A35F', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, svg);
         el('circle', { cx: 50, cy: 50, r: 4, fill: '#12A35F', stroke: '#0c7a46', 'stroke-width': 1 }, svg);
         el('ellipse', { cx: 50, cy: 32, rx: 30, ry: 18, fill: 'url(#glass)' }, svg);
