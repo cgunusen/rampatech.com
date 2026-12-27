@@ -97,16 +97,22 @@
 
     footer {
       display: grid;
+      align-items: end;
       grid-template-columns: 1fr auto;
       align-items: center;
       padding: 40px 0 48px;
       font-size: 17px;
     }
     .brand { display: inline-flex; align-items: center; }
-    .brand img { height: 30px; width: auto; display: block; }
+    .brand img { height: 42px; width: auto; display: block; }
     footer a.link { color: var(--ink); text-decoration: none; }
     footer a.link:hover { text-decoration: underline; }
-    .clock { justify-self: end; font-variant-numeric: tabular-nums; }
+    .clock { justify-self: end; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; gap: 12px; }
+    .city { display: flex; align-items: center; gap: 12px; }
+    .city .meta { display: flex; flex-direction: column; line-height: 1.2; }
+    .city .name { font-size: 13px; color: #8a8a8a; }
+    .city .time { font-size: 17px; font-weight: 500; }
+    .dial { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
     .legal { grid-column: 1 / -1; margin-top: 28px; font-size: 14px; color: #8a8a8a; }
 
     .section {
@@ -165,7 +171,7 @@
   <div class="frame">
     <div class="inner">
       <header class="top">
-        <a class="brand" href="/" aria-label="Rampa"><img src="/brand/logo.svg" alt="Rampa" height="30"></a>
+        <a class="brand" href="/" aria-label="Rampa"><img src="/brand/logo.svg" alt="Rampa" height="42"></a>
       </header>
 
       <article class="doc">
@@ -221,20 +227,66 @@
 
       <footer>
         <span class="links"><a class="link" href="mailto:contact@rampatech.com">contact@rampatech.com</a><a class="link" href="/privacy.html">Privacy</a></span>
-        <span class="clock" id="clock">Istanbul</span>
+        <div class="clock" id="clocks">
+          <div class="city" data-tz="Europe/Istanbul" data-name="Istanbul"></div>
+          <div class="city" data-tz="Europe/London" data-name="London"></div>
+        </div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".5" stop-color="#9a9a9a"/><stop offset="1" stop-color="#d8d8d8"/></linearGradient>
+            <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6d6d"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient>
+            <radialGradient id="face" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#f1efe9"/><stop offset="1" stop-color="#d9d5cc"/></radialGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+        </svg>
         <small class="legal">© 2026 Rampa Yazılım Ve Teknoloji A.Ş.</small>
       </footer>
     </div>
   </div>
   <script>
     (function () {
-      var el = document.getElementById('clock');
+      var NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs, parent) {
+        var n = document.createElementNS(NS, tag);
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(n);
+        return n;
+      }
+      var cities = [].slice.call(document.querySelectorAll('.city'));
+      cities.forEach(function (c) {
+        var svg = el('svg', { viewBox: '0 0 100 100', class: 'dial', 'aria-hidden': 'true' }, c);
+        el('circle', { cx: 50, cy: 50, r: 49, fill: 'url(#bezel)' }, svg);
+        el('circle', { cx: 50, cy: 50, r: 42, fill: 'url(#rim)' }, svg);
+        el('circle', { cx: 50, cy: 50, r: 39, fill: 'url(#face)' }, svg);
+        for (var i = 0; i < 12; i++) {
+          var a = i * 30, major = i % 3 === 0;
+          el('line', { x1: 50, y1: major ? 15 : 16, x2: 50, y2: major ? 24 : 21, stroke: '#2b2b2b',
+            'stroke-width': major ? 4 : 2, 'stroke-linecap': 'round', transform: 'rotate(' + a + ' 50 50)' }, svg);
+        }
+        c._h = el('line', { x1: 50, y1: 54, x2: 50, y2: 30, stroke: '#1a1a1a', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+        c._m = el('line', { x1: 50, y1: 56, x2: 50, y2: 20, stroke: '#1a1a1a', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, svg);
+        c._s = el('line', { x1: 50, y1: 60, x2: 50, y2: 18, stroke: '#12A35F', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, svg);
+        el('circle', { cx: 50, cy: 50, r: 4, fill: '#12A35F', stroke: '#0c7a46', 'stroke-width': 1 }, svg);
+        el('ellipse', { cx: 50, cy: 32, rx: 30, ry: 18, fill: 'url(#glass)' }, svg);
+        var meta = document.createElement('span'); meta.className = 'meta';
+        meta.innerHTML = '<span class="name">' + c.dataset.name + '</span><span class="time"></span>';
+        c.appendChild(meta);
+        c._t = meta.querySelector('.time');
+        c._fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: c.dataset.tz });
+      });
       function tick() {
-        var t = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(new Date());
-        el.textContent = t + ' Istanbul';
+        var now = new Date();
+        cities.forEach(function (c) {
+          var p = {}; c._fmt.formatToParts(now).forEach(function (x) { p[x.type] = +x.value; });
+          var h = p.hour % 12, m = p.minute, s = p.second;
+          c._h.setAttribute('transform', 'rotate(' + (h * 30 + m * 0.5) + ' 50 50)');
+          c._m.setAttribute('transform', 'rotate(' + (m * 6 + s * 0.1) + ' 50 50)');
+          c._s.setAttribute('transform', 'rotate(' + (s * 6) + ' 50 50)');
+          c._t.textContent = String(p.hour % 24).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+        });
       }
       tick();
-      setInterval(tick, 15000);
+      setInterval(tick, 1000);
     })();
   </script>
 </body>
